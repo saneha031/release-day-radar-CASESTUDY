@@ -146,13 +146,3 @@ RADAR_REUSE_IDS=1 RADAR_SKIP_SLIDES=1 .venv/bin/python scripts/06_publish_google
 
 ---
 
-## GitHub Repository Push Instructions
-
-```bash
-git init
-git add .
-git commit -m "Initial commit: Release Day Radar"
-git branch -M main
-git remote add origin <YOUR_GITHUB_REPO_URL>
-git push -u origin main
-```
