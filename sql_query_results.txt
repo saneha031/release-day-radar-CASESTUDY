@@ -1,0 +1,99 @@
+MySQL Server Version: 8.4.13
+Database: release_day_radar
+
+==========================================================================================
+-- Q1: Multi-table JOIN + GROUP BY — 72-Hour Release Window Buzz vs. Box-Office ROI
+==========================================================================================
+film_id          canonical_title  language budget_cr worldwide_gross_cr roi_ratio retention_ratio_72h wiki_views_72h  reddit_comments_72h reddit_sentiment_72h critic_sentiment
+    F02  Dhurandhar: The Revenge     Hindi    126.25            1852.44    14.673              0.9614        2254813                  188              -0.0736           0.5092
+    F04                 Saiyaara     Hindi     45.00             579.23    12.872              0.9002         156938                  338               0.1200           0.5764
+    F01               Dhurandhar     Hindi    126.25            1389.41    11.005              1.5775        1159581                  393               0.0847           0.4852
+    F11 Lokah Chapter 1: Chandra Malayalam     35.00             303.00     8.657              1.4951         340298                   21               0.0179          -0.4378
+    F03                  Chhaava     Hindi    110.00             803.17     7.302              1.3785        1010775                  192               0.1374           0.5003
+    F06       Sitaare Zameen Par     Hindi    122.00             266.49     2.184              1.2088         546358                  463               0.0529          -0.3396
+    F05                 Border 2     Hindi    275.00             464.50     1.689              1.2410         917624                  368               0.0868           0.6658
+    F12             L2: Empuraan Malayalam    162.50             266.54     1.640              1.2667         438510                  259               0.0624           0.5490
+    F10                   Coolie     Tamil    375.00             594.50     1.585              0.8676        1632041                  280               0.0763          -0.2901
+    F13         They Call Him OG    Telugu    225.00             296.50     1.318              1.3351         435948                  201               0.0727           0.7063
+    F07              Housefull 5     Hindi    225.00             242.80     1.079              1.0627         627211                  121               0.0604           0.6307
+    F08                    War 2     Hindi    350.00             333.61     0.953              0.8393        1212661                  331              -0.0447           0.4152
+    F09                 Sikandar     Hindi    200.00             176.18     0.881              0.9398         996939                  169               0.0332          -0.4024
+    F14             Game Changer    Telugu    425.00             195.00     0.459              0.7138         982045                  595               0.0600          -0.2769
+(14 rows returned)
+
+==========================================================================================
+-- Q2: GROUP BY + HAVING — Hindi vs. Regional Language Conversion & Front-Loading Comparison
+==========================================================================================
+                   market_segment  film_count avg_budget_cr avg_worldwide_gross_cr avg_roi_ratio avg_opening_day_share_pct avg_72h_retention avg_audience_sentiment
+                            Hindi           9        175.50                 678.65          5.85                     10.65             1.123                 0.0567
+Regional (Tamil/Malayalam/Telugu)           5        244.50                 331.11          2.73                     26.33             1.136                 0.0586
+(2 rows returned)
+
+==========================================================================================
+-- Q3: CTE + Window Function (LAG) — Release-Weekend Attention Decay & Velocity Shift
+==========================================================================================
+film_id          canonical_title  day0_views  day1_views  day2_views  day3_views avg_day2_3_pct_change
+    F01               Dhurandhar      260304      397072      502205      534807                 16.48
+    F11 Lokah Chapter 1: Chandra       71450      130894      137954      164579                 12.35
+    F03                  Chhaava      231225      365909      413641      409516                  6.02
+    F04                 Saiyaara       57298       54519       45121       55539                  2.93
+    F05                 Border 2      221435      349416      346773      361650                  1.77
+    F13         They Call Him OG       93784      156219      185945      147837                 -0.73
+    F06       Sitaare Zameen Par      136698      198322      211338      193618                 -0.91
+    F12             L2: Empuraan       78585      191127      168798      172853                 -4.64
+    F02  Dhurandhar: The Revenge      727683      785824      741306      713749                 -4.69
+    F07              Housefull 5      169166      228747      229298      193584                 -7.67
+    F10                   Coolie      546378      574806      510857      461928                -10.35
+    F09                 Sikandar      287012      371036      338891      279531                -13.09
+    F08                    War 2      370451      462599      379611      319537                -16.88
+    F14             Game Changer      320453      382104      279488      221963                -23.72
+(14 rows returned)
+
+==========================================================================================
+-- Q4: JOIN + Aspect-Level Sentiment Comparison — High-ROI Hits (ROI >= 2.0) vs. Underperformers (ROI < 1.3)
+==========================================================================================
+                        roi_tier  films_in_tier  total_reviews story_sent acting_sent music_sent action_vfx_sent pacing_sent
+ High-ROI Breakout (ROI >= 2.0x)              6           7089     0.1095      0.1663     0.1366          0.1144      0.1115
+Moderate Performer (1.3x - 2.0x)              4           4051     0.0505      0.0833     0.0973          0.0498      0.0127
+     Underperformer (ROI < 1.3x)              4           3628     0.0353      0.0153    -0.0022          0.0038     -0.0006
+(3 rows returned)
+
+==========================================================================================
+-- Q5: Temporal Word-of-Mouth Shift — Opening Day/Pre-Buzz (Day <= 1) vs. Post-Release Legs (Day >= 2)
+==========================================================================================
+film_id          canonical_title roi_ratio early_reviews early_sentiment post_day1_reviews post_day1_sentiment wom_sentiment_shift
+    F02  Dhurandhar: The Revenge    14.673           273         -0.0496              1225              0.0273              0.0769
+    F09                 Sikandar     0.881           382          0.0417               254              0.0739              0.0321
+    F05                 Border 2     1.689           311          0.0197               662              0.0494              0.0297
+    F08                    War 2     0.953           400         -0.0480               798             -0.0188              0.0293
+    F06       Sitaare Zameen Par     2.184           465          0.0810               530              0.1029              0.0219
+    F10                   Coolie     1.585           438          0.0433               861              0.0547              0.0114
+    F11 Lokah Chapter 1: Chandra     8.657            68          0.0724               829              0.0791              0.0067
+    F04                 Saiyaara    12.872           376          0.1270               872              0.1317              0.0047
+    F03                  Chhaava     7.302           166          0.1264               665              0.1028             -0.0236
+    F13         They Call Him OG     1.318           389          0.0904               518              0.0617             -0.0287
+    F01               Dhurandhar    11.005           437          0.0654              1183              0.0362             -0.0292
+    F07              Housefull 5     1.079           100          0.0871               444              0.0501             -0.0370
+    F12             L2: Empuraan     1.640           263          0.0809               609              0.0428             -0.0381
+    F14             Game Changer     0.459           587          0.0581               663              0.0152             -0.0429
+(14 rows returned)
+
+==========================================================================================
+-- Q6: Crosswalk Multiplicity & Paid-Buzz / Near-Duplicate Integrity Audit
+==========================================================================================
+film_id          canonical_title  title_variants_joined  total_clean_reviews near_duplicate_flags burst_anomaly_flags suspicious_buzz_pct
+    F05                 Border 2                      4                  973                   35                 291               32.89
+    F04                 Saiyaara                      8                 1248                   45                 294               26.60
+    F09                 Sikandar                      4                  636                   12                 159               26.57
+    F03                  Chhaava                      4                  831                   24                 189               25.63
+    F06       Sitaare Zameen Par                      6                  995                   24                 228               25.33
+    F08                    War 2                      4                 1198                   29                 272               24.96
+    F01               Dhurandhar                      4                 1620                   80                 307               23.27
+    F14             Game Changer                      4                 1250                   30                 211               19.28
+    F12             L2: Empuraan                      7                  872                   38                 125               18.69
+    F02  Dhurandhar: The Revenge                      4                 1498                   50                 227               18.42
+    F07              Housefull 5                      6                  544                    7                  93               18.38
+    F11 Lokah Chapter 1: Chandra                      6                  897                   34                 129               17.73
+    F13         They Call Him OG                      7                  907                   14                 148               17.53
+    F10                   Coolie                      4                 1299                   28                 126               11.16
+(14 rows returned)

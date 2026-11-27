@@ -1,0 +1,14 @@
+{
+  "access_timestamp_utc": "2026-11-26T19:39:35.292908+00:00",
+  "cohort_count": 14,
+  "wiki_list_table_rows": 50,
+  "wiki_film_pages": 14,
+  "wikidata_entities": 14,
+  "wiki_pageview_rows": 393,
+  "reddit_posts": 2478,
+  "reddit_comments": 15174,
+  "imdb_train_rows": 25000,
+  "imdb_test_rows": 25000,
+  "total_raw_bytes": 51010667,
+  "total_raw_mb": 48.65
+}

@@ -1,0 +1,9 @@
+{
+  "workbook_path": "data/spreadsheet_cleaning_demo.xlsx",
+  "rows_tested": 14,
+  "max_abs_diff_crore": 0.0,
+  "sample_raw_string": "\u20b91,350.83\u20131,428.00 crore",
+  "sample_excel_formula": "=ROUND(IF(ISNUMBER(FIND(\"\u2013\",D2)),(VALUE(LEFT(D2,FIND(\"\u2013\",D2)-1))+VALUE(MID(D2,FIND(\"\u2013\",D2)+1,99)))/2,VALUE(D2)),2)",
+  "sample_pandas_value": 1389.41,
+  "takeaway": "Excel formulas (TRIM/SUBSTITUTE/FIND/VALUE) clean 14 display strings accurately once set up, but break silently on heterogeneous wikitext templates ({{INR}}, {{efn}}, combined duology notes) and require manual drag-down whenever rows change; pandas regex pipelines are version-controlled, self-documenting, and scale identically from 14 to 50,000+ rows."
+}

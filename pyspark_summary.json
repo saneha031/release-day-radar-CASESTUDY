@@ -1,0 +1,24 @@
+{
+  "spark_version": "4.3.0",
+  "elapsed_seconds": 93.34,
+  "imdb_rows_processed": 50000,
+  "reddit_rows_processed": 14768,
+  "critic_rows_processed": 14,
+  "total_text_rows_processed": 64782,
+  "imdb_25k_test_mllib": {
+    "accuracy": 0.8415,
+    "precision": 0.8417,
+    "recall": 0.8415,
+    "f1": 0.8414,
+    "roc_auc": 0.9089
+  },
+  "imdb_25k_test_vader": {
+    "accuracy": 0.6987,
+    "precision": 0.6499,
+    "recall": 0.8618,
+    "f1": 0.741
+  },
+  "mllib_vs_vader_acc_lift_pct_pts": 14.28,
+  "total_near_duplicates": 450,
+  "total_burst_anomalies": 2799
+}
