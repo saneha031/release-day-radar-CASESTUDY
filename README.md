@@ -10,9 +10,6 @@
 - **Project Report (Google Docs):** [Open Live Google Doc](https://docs.google.com/document/d/1xbSTWpbOIFNTZhyJwR5-xZMt6L8nkdkaNPGDz5YbbIw/edit) (`7` pages main report Sections `a–i` + `4` pages Appendices = `11` total pages)
 - **Project Report (DOCX & PDF Exports):** [`report/Release_Day_Radar_Report.docx`](report/Release_Day_Radar_Report.docx) · [`report/Release_Day_Radar_Report.pdf`](report/Release_Day_Radar_Report.pdf)
 - **Executive Presentation (Google Slides):** [Open Live Google Slides](https://docs.google.com/presentation/d/1_FXSMnsj0COasIxUXelsD-gN4ld3H9oF59lY8chQvKI/edit) (`10` slides with speaker notes)
-- **Executive Presentation (PPTX & PDF Exports):** [`slides/Release_Day_Radar_Slides.pptx`](slides/Release_Day_Radar_Slides.pptx) · [`slides/Release_Day_Radar_Slides.pdf`](slides/Release_Day_Radar_Slides.pdf)
-- **Interactive End-to-End Notebook:** [`notebooks/Release_Day_Radar_EndToEnd.ipynb`](notebooks/Release_Day_Radar_EndToEnd.ipynb)
-- **GitHub Repository:** `<ADD_GITHUB_REPO_URL_AFTER_PUSH>`
 
 ---
 
